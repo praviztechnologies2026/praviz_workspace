@@ -57,6 +57,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const res = await api.post("/auth/login", { email, password });
+    if (!res.data?.access_token || !res.data?.user) {
+      throw new Error(
+        "Backend API URL is misconfigured (received unexpected response). Check VITE_API_BASE_URL on Render."
+      );
+    }
     setAccessToken(res.data.access_token);
     setUser(res.data.user);
     localStorage.setItem(SESSION_HINT_KEY, "1");

@@ -73,6 +73,17 @@ def create_app() -> FastAPI:
     app.include_router(notifications_router, prefix=prefix)
     app.include_router(reports_router, prefix=prefix)
 
+    @app.get("/", tags=["Health"])
+    def root() -> dict[str, str]:
+        return {
+            "status": "ok",
+            "app": settings.APP_NAME,
+            "tagline": settings.APP_TAGLINE,
+            "health": "/health",
+            "db_health": f"{prefix}/health/db",
+            "docs": f"{prefix}/docs",
+        }
+
     @app.get("/health", tags=["Health"])
     def health() -> dict[str, str]:
         return {
